@@ -81,6 +81,8 @@ cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher
 
 ```
 LarpMoreBetter-zh-CN/
+├─ tools/
+│  └─ check_catalog.py                 词典结构与占位符校验脚本（Python 标准库，可选）
 ├─ v0.8.1/
 │  ├─ larp-launcher-zh-0.8.1.patch      针对上游 tag v0.8.1 的启动器汉化补丁
 │  ├─ NOTES.md                          汉化范围、哈希、替换 / 回滚、未汉化项、验证

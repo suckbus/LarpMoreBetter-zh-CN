@@ -5,9 +5,9 @@
 | 项目 | 值 |
 |---|---|
 | 上游 | `larp-more-better/larp-more-better` tag `v0.8.1`（commit `82a3657af3d76bd4daaa305663344a59ff32d8b5`） |
-| 补丁 | `v0.8.1/larp-launcher-zh-0.8.1.patch`（171,997 B） |
+| 补丁 | `v0.8.1/larp-launcher-zh-0.8.1.patch`（169,088 B，纯 LF） |
 | 改动统计 | 16 个文件，+2,372 / −80（新增 `launcher/crates/larp-ui/src/i18n.rs`、`launcher/locales/zh-CN.json`） |
-| 词典 | `launcher/locales/zh-CN.json`：1,496 条（tag `zh-CN`，aliases `zh` / `zh-Hans` / `zh-Hans-CN` / `zh-SG`），111,882 B，SHA-256 `f2397516a51d3b75314f95b8f498b8812a6fd08702deccf2ff221965a185be13` |
+| 词典 | `launcher/locales/zh-CN.json`：1,496 条（tag `zh-CN`，aliases `zh` / `zh-Hans` / `zh-Hans-CN` / `zh-SG`），LF 换行 111,882 B、SHA-256（LF 规范化）`f2397516a51d3b75314f95b8f498b8812a6fd08702deccf2ff221965a185be13`（Windows `core.autocrlf=true` 检出为 CRLF 113,390 B 属正常；可用 `python tools/check_catalog.py --expect-sha f2397516…` 校验） |
 | 官方发布包 | `LarpMoreBetter-0.8.1.zip`：227,701,264 B |
 | 官方 `larp-launcher.exe` | 10,315,776 B |
 | 汉化版 `larp-launcher.exe` | 10,526,720 B，SHA-256 `df86a93a34c4badc16a5f3a3035c82511671957148a60d1b13eb05129ae03699` |
