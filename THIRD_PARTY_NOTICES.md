@@ -19,4 +19,4 @@ This project is a community Simplified Chinese localization (derivative work) of
 
 ## Build tools
 
-`build.ps1` uses Git, Rust / Cargo, MSVC Build Tools and the Windows SDK (`rc.exe`); none of them are distributed with this repository.
+Building from source (following upstream's Cargo build instructions in `README.md`) uses Git, Rust / Cargo, MSVC Build Tools and the Windows SDK (`rc.exe`); none of them are distributed with this repository.
