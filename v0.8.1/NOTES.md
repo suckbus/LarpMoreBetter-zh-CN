@@ -10,10 +10,10 @@
 | 词典 | `launcher/locales/zh-CN.json`：1,496 条（tag `zh-CN`，aliases `zh` / `zh-Hans` / `zh-Hans-CN` / `zh-SG`），111,882 B，SHA-256 `f2397516a51d3b75314f95b8f498b8812a6fd08702deccf2ff221965a185be13` |
 | 官方发布包 | `LarpMoreBetter-0.8.1.zip`：227,701,264 B |
 | 官方 `larp-launcher.exe` | 10,315,776 B |
-| 汉化版 `larp-launcher.exe` | 10,391,040 B，SHA-256 `c26bdcf7420443825314c5289eeb53e9c3a12e1ec1dc1d12ca77c976da8129c0` |
+| 汉化版 `larp-launcher.exe` | 10,526,720 B，SHA-256 `df86a93a34c4badc16a5f3a3035c82511671957148a60d1b13eb05129ae03699` |
 
 补丁针对上游 tag `v0.8.1` 的源码树；只改 `launcher/`，不触碰引擎、着色器、根目录 `locales/`。
-构建方式：`cargo build --locked --release -p larp-launcher`（Rust 1.98.1，仓库 `rust-toolchain.toml` 锁定；`x86_64-pc-windows-msvc`，release profile）。
+构建方式（跟随上游 `launcher/README.md`，在 `launcher/` 目录执行）：`cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`（Rust 1.98.1，仓库 `rust-toolchain.toml` 锁定；Windows 本机 MSVC 构建，参数与上游 `cargo xwin build` 一致，无需安装 `cargo-xwin`）。显式 `--target` 使 `launcher/.cargo/config.toml` 的 `+crt-static` 生效（静态 CRT，不依赖 `VCRUNTIME140.dll`）。
 
 ## 替换与回滚
 
@@ -68,7 +68,9 @@
 
 环境：Windows 11（本地），Rust 1.98.1（按仓库 `rust-toolchain.toml` 锁定；`x86_64-pc-windows-msvc`），VS 2022 Build Tools，Windows SDK 10.0.26100。注：Rust 1.100.1 也能通过全部构建与测试，但产物字节不同，本项目以锁定版本 1.98.1 的构建为准。
 
-- `cargo build --locked --release -p larp-launcher`：通过；产物已嵌入 `lmb-launcher.ico`、PerMonitorV2 清单与 VERSIONINFO（`FileDescription` / `ProductName` / `ProductVersion`）。
+- `cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`（在 `launcher/` 下，上游命令口径）：通过；产物为静态 CRT（`dumpbin /dependents` 无 `VCRUNTIME140.dll`），已嵌入 `lmb-launcher.ico`、PerMonitorV2 清单与 VERSIONINFO（`FileDescription` / `ProductName` / `ProductVersion`），SHA-256 与 Release 附件一致。
+- `cargo run --locked --release --example contracts`（上游 README 命令）：通过（exit 0）。
+- 上游完整测试命令 `cargo test --locked --release` 在**未打补丁的干净上游 `v0.8.1`** 上同样编译失败：`gui/tests.rs:585/626` 调用的 `CarryJob::stalled` 受 `#[cfg(any(test, debug_assertions))]` 限制，release 测试链接非 test lib 时不可见（E0599），属上游测试代码自身问题，与汉化无关。补丁自身覆盖范围用以下测试验证：
 - `cargo test --locked --release -p larp-ui`：98 + 2 项全部通过（含词典完整性 / 占位符校验、CJK 换行测试、goldens、`no_alloc`）。
 - `cargo test --locked --release --lib -p larp-launcher`：273 项通过；3 项失败均为环境限制，与本补丁无关：`report::save::tests::linked_save_refused` 需要 `mklink` 符号链接权限（`os error 1314`），两个 `launch::*` 测试仅在并行时相互干扰、单独运行通过。
 - `larp-launcher.exe --gui-smoke DIR`，`LARP_LANGUAGE=zh-CN` 与 `en` 各生成 10 张 PNG：Setup（选游戏 / 完成）、Home、Graphics、Graphics（WARP）、Advanced、Display & HDR、Mods、Tools、自定义帧率上限，两种语言均正常渲染，中文无溢出（因本机运行着 Steam，冒烟测试最后一步返回 `FAIL Steam reopened`，属上游已知的环境限制，PNG 均已写出）。

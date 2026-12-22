@@ -10,5 +10,7 @@
   - Win32 窗口标题、文件 / 文件夹选择框标题与筛选名、错误消息框。
 - `tr()` 支持 `{0}` / 命名占位符模板匹配（翻译 `format!` 动态文案）与 `" · "` 分段匹配；`fit()` 先翻译再截断；`--lang` 解析。
 - 修复 `build.rs`：在 `llvm-rc` / PATH 之外自动查找 Windows SDK 的 `rc.exe`，普通 PowerShell 下 `cargo build` 也能嵌入图标、PerMonitorV2 清单与 VERSIONINFO（此前产物无资源，资源管理器显示空白图标）。
-- 16 个文件 +2,372 / −80；产物 `larp-launcher.exe` 10,391,040 B，SHA-256 `c26bdcf7420443825314c5289eeb53e9c3a12e1ec1dc1d12ca77c976da8129c0`。
+- 16 个文件 +2,372 / −80；产物 `larp-launcher.exe` 10,526,720 B，SHA-256 `df86a93a34c4badc16a5f3a3035c82511671957148a60d1b13eb05129ae03699`。
+- 构建对齐上游 `launcher/README.md`：在 `launcher/` 下用 `cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`（本机 MSVC 等价于上游 `cargo xwin build ...`，显式 `--target` 触发 `launcher/.cargo/config.toml` 的 `+crt-static` 静态链接，不依赖 `VCRUNTIME140.dll`）。
+- 移除 `build.ps1` 包装脚本，README 直接给出与上游一致的 Cargo 构建命令。
 - 预览：5 张（主页 / 图形 / Mods / 工具 / 图标）。

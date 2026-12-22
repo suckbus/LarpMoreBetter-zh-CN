@@ -10,7 +10,7 @@
 
 | LarpMoreBetter 版本 | 启动器 | 补丁 | 说明 | 汉化版 `larp-launcher.exe` |
 |---|---|---|---|---|
-| **v0.8.1** | `launcher/`（`larp-launcher.exe`；含 v0.8.1 新增的 Mods/VISE、成就、更新器、2 MB 大页、页面文件、系统健康检查、崩溃页） | [`v0.8.1/larp-launcher-zh-0.8.1.patch`](v0.8.1/larp-launcher-zh-0.8.1.patch) · 16 文件 +2,372/−80 | [v0.8.1/NOTES.md](v0.8.1/NOTES.md) | Release 附件 · 10,391,040 B · `c26bdcf7…129c0` |
+| **v0.8.1** | `launcher/`（`larp-launcher.exe`；含 v0.8.1 新增的 Mods/VISE、成就、更新器、2 MB 大页、页面文件、系统健康检查、崩溃页） | [`v0.8.1/larp-launcher-zh-0.8.1.patch`](v0.8.1/larp-launcher-zh-0.8.1.patch) · 16 文件 +2,372/−80 | [v0.8.1/NOTES.md](v0.8.1/NOTES.md) | Release 附件 · 10,526,720 B · `df86a93a…03699` |
 
 补丁针对上游 tag `v0.8.1`（`82a3657a`）的源码树。汉化词典共 **1,496 条**；英文界面路径保持原样（不替换任何源码英文常量），可随时切回英文。
 
@@ -34,7 +34,7 @@
    强制英文：`larp-launcher.exe --lang en`。
 5. 回滚：把 `larp-launcher.exe.orig` 改回 `larp-launcher.exe`。
 
-汉化版为自编译 release 构建（`cargo build --locked --release -p larp-launcher`）。v0.8.1 的官方发布包没有 `launcher-manifest.json` 签名清单，验证走 `bin/version.json` 路径，因此自编译 exe 与官方 v0.8.1 目录完全兼容；命令行参数、`lmb.toml` 与缓存行为与官方一致。
+汉化版为自编译 release 构建（`cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`，与上游 `cargo xwin build` 参数一致的原生 MSVC 构建，启用 `+crt-static` 静态链接）。v0.8.1 的官方发布包没有 `launcher-manifest.json` 签名清单，验证走 `bin/version.json` 路径，因此自编译 exe 与官方 v0.8.1 目录完全兼容；命令行参数、`lmb.toml` 与缓存行为与官方一致。
 
 > 如果以后升级到带 `launcher-manifest.json` 签名的上游版本，自编译启动器会进入“只读”模式（不能改设置），届时需要官方合并汉化或重新适配。
 
@@ -48,42 +48,39 @@
 
 ## 从源码构建
 
-依赖：Windows x64、Git、Rust（rustup，MSVC 工具链）、VS 2022 Build Tools（C++ x64）、Windows SDK（`rc.exe`，用于嵌入图标 / 清单 / 版本信息）。
+构建方式完全跟随上游（见上游 `launcher/README.md` 的 *Build and test*）：直接在 `launcher/` 目录下用 Cargo 命令，无额外脚本。Rust 版本由上游 `rust-toolchain.toml` 锁定为 1.98.1。
+
+依赖：Windows x64、Git、Rust（rustup，MSVC 工具链 `x86_64-pc-windows-msvc`）、VS 2022 Build Tools（C++ x64）、Windows SDK（`rc.exe` 与链接器）。跨平台交叉构建才需要额外安装 `cargo-xwin`。
 
 ```powershell
-# 克隆上游 v0.8.1 → 套用补丁 → cargo build --locked --release -p larp-launcher
-pwsh -File build.ps1 -Version 0.8.1
-
-# 已有源码树（可保留 launcher/target 增量缓存；已套过补丁会自动跳过）
-pwsh -File build.ps1 -Version 0.8.1 -SourceDir D:\src\larp-more-better-0.8.1
-
-# GitHub 访问慢时可指定镜像前缀
-pwsh -File build.ps1 -Version 0.8.1 -Mirror https://gh-proxy.com/
-```
-
-产物：`<源码目录>/launcher/target/release/larp-launcher.exe`，脚本会打印大小与 SHA-256。
-
-| 环境变量 | 说明 |
-|---|---|
-| `LARP_RUST_TOOLCHAIN` | 覆盖仓库 `rust-toolchain.toml` 锁定的 Rust 版本（如 `stable`）；不设则用锁定的 1.98.1 |
-| `LARP_MIRROR` | 克隆 GitHub 时的前缀（如 `https://gh-proxy.com/`）；默认直连 |
-
-手动方式（不用脚本）：
-
-```powershell
+# 1. 克隆上游 v0.8.1（GitHub 慢时可换成镜像前缀，如 https://gh-proxy.com/https://github.com/...）
 git clone --depth 1 --branch v0.8.1 https://github.com/larp-more-better/larp-more-better.git larp-more-better-0.8.1
 cd larp-more-better-0.8.1
-git apply --whitespace=nowarn ..\v0.8.1\larp-launcher-zh-0.8.1.patch
-cargo build --locked --release -p larp-launcher --manifest-path launcher/Cargo.toml
+
+# 2. 套用汉化补丁（在本仓库根目录运行；已下载补丁文件则写补丁路径即可）
+git apply --whitespace=nowarn <本仓库路径>\v0.8.1\larp-launcher-zh-0.8.1.patch
+
+# 3. 进入 launcher/ 目录，按上游 README 用 Cargo 构建（与上游 Build and test 一致）
+cd launcher
+cargo test --locked --release -p larp-ui
+cargo run --locked --release --example contracts
+cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher
 ```
 
-> 注：exe 的图标 / DPI 清单 / 版本信息由 `launcher/apps/larp-launcher/build.rs` 调用 `rc.exe` 嵌入。补丁已让 `build.rs` 自动去 Windows SDK 目录查找 `rc.exe`（普通 PowerShell 不在 VS 开发者环境也能嵌入）；若系统完全没装 Windows SDK，`build.ps1` 会提前警告，产物会没有图标资源。
+产物：`launcher/target/x86_64-pc-windows-msvc/release/larp-launcher.exe`。
+
+与上游 README 的差异说明（仅本机原生构建）：
+
+- 上游启动器 README 的构建行是 `cargo xwin build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`，面向 `cargo xwin` 交叉编译；在装有 VS Build Tools + Windows SDK 的 Windows 本机，把 `cargo xwin build` 换成 `cargo build`（其余参数不变）即可，无需安装 `cargo-xwin`。
+- **务必保留 `--target x86_64-pc-windows-msvc`**：上游 `launcher/.cargo/config.toml` 给该 target 配置了 `-C target-feature=+crt-static`（静态链接 C 运行时）。省略 `--target` 时 Cargo 不应用这条配置，编出的 exe 会依赖 `VCRUNTIME140.dll`、且字节哈希不同；带上 `--target` 的产物为自包含静态 CRT exe（与上游 `cargo xwin` 口径一致）。
+- 完整测试命令 `cargo test --locked --release` 在未修改的干净上游 `v0.8.1` 上也会因上游测试代码 `gui/tests.rs` 引用 `CarryJob::stalled`（`#[cfg(any(test, debug_assertions))]` 限制）编译失败（E0599），与汉化补丁无关；`-p larp-ui` 测试与 `contracts` 示例可正常通过。
+
+> 图标 / DPI 清单 / 版本信息由 `launcher/apps/larp-launcher/build.rs` 调用 `rc.exe` 嵌入。补丁已让 `build.rs` 自动去 Windows SDK 目录查找 `rc.exe`，普通命令行 / PowerShell 不在 VS 开发者环境也能嵌入图标。
 
 ## 目录结构
 
 ```
 LarpMoreBetter-zh-CN/
-├─ build.ps1                            一键克隆 + 套补丁 + 编译（参数：-Version / -SourceDir / -Mirror）
 ├─ v0.8.1/
 │  ├─ larp-launcher-zh-0.8.1.patch      针对上游 tag v0.8.1 的启动器汉化补丁
 │  ├─ NOTES.md                          汉化范围、哈希、替换 / 回滚、未汉化项、验证
@@ -96,7 +93,7 @@ LarpMoreBetter-zh-CN/
 ## 发布 Release 时的清单
 
 - 附件：`larp-launcher-v0.8.1-zh.exe`（汉化版 `larp-launcher.exe`）。
-- 在 Release 说明里贴出对应源码：上游 tag `v0.8.1` + 本仓库 `v0.8.1/` 补丁 + `build.ps1`，满足 GPL-3.0 对二进制发布“提供对应源码”的要求。
+- 在 Release 说明里贴出对应源码：上游 tag `v0.8.1` + 本仓库 `v0.8.1/` 补丁（`git apply` 后按上游 Cargo 命令构建），满足 GPL-3.0 对二进制发布“提供对应源码”的要求。
 - `v0.8.1/NOTES.md` 的表格已包含官方包 / 官方 exe / 汉化版 exe 的大小与 SHA-256，可直接引用。
 - tag 用含版本号的形式（`v0.8.1-zh.1`），附件为 `.exe`。
 
@@ -111,4 +108,4 @@ LarpMoreBetter-zh-CN/
 
 ### English summary
 
-Unofficial Simplified Chinese localization for the Desktop Launcher (`larp-launcher.exe`) of [LarpMoreBetter](https://github.com/larp-more-better/larp-more-better). The in-game F10 menu is already localized upstream; this project covers the launcher only. The patch targets upstream tag `v0.8.1`; a prebuilt `larp-launcher.exe` is attached to Releases. Replace only `larp-launcher.exe` in a complete official v0.8.1 install. Build with `pwsh -File build.ps1 -Version 0.8.1`. Licensed under GPL-3.0, same as upstream. Not affiliated with the LarpMoreBetter project.
+Unofficial Simplified Chinese localization for the Desktop Launcher (`larp-launcher.exe`) of [LarpMoreBetter](https://github.com/larp-more-better/larp-more-better). The in-game F10 menu is already localized upstream; this project covers the launcher only. The patch targets upstream tag `v0.8.1`; a prebuilt `larp-launcher.exe` is attached to Releases. Replace only `larp-launcher.exe` in a complete official v0.8.1 install. To build from source, apply `v0.8.1/larp-launcher-zh-0.8.1.patch` onto upstream tag `v0.8.1` and run `cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher` inside `launcher/` (same Cargo flow as upstream). Licensed under GPL-3.0, same as upstream. Not affiliated with the LarpMoreBetter project.
