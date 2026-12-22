@@ -1,5 +1,4 @@
 # 统一用 LF；补丁文件按原样字节保存/检出（git apply 需要）
 * text=auto eol=lf
-*.patch -text
+*.patch -text linguist-generated=true
 *.png binary
-*.ps1 text eol=lf
