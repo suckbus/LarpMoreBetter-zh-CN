@@ -51,7 +51,7 @@ def extract_catalog_from_patch(patch_path: Path) -> bytes:
 def load_catalog_bytes(source: Path | None) -> tuple[bytes, str]:
     if source is None:
         for ver in sorted(REPO_ROOT.glob("v*"), reverse=True):
-            for patch in sorted(ver.glob("larp-launcher-zh-*.patch"), reverse=True):
+            for patch in sorted(ver.glob("*.patch"), reverse=True):
                 return extract_catalog_from_patch(patch), str(patch.relative_to(REPO_ROOT))
         raise FileNotFoundError("仓库内未找到补丁文件")
     if source.is_dir():
