@@ -8,8 +8,8 @@
 当前适配最新版 **LarpMoreBetter v0.9.1**（含 v0.9.0 “Moonshot” Native 运行时与全新 Native Setup 流程、9 标签页启动器界面，以及 v0.9.x 新增的路径追踪、光追 BVH 质量、F10 菜单样式等选项）。
 
 > **非官方汉化。** 与 LarpMoreBetter 作者及上游项目无关，不是官方发行版，也不包含任何游戏文件。问题请提到本仓库的 Issues，不要去上游反馈。
->
-> 免费分享，严禁倒卖。作者：**DDBirds**（B站：渴口可乐 · 小黑盒：游戏糕手）。
+
+> 作者 B 站：[DDBirds](https://space.bilibili.com/192426856)
 
 ## 版本对照
 
@@ -55,7 +55,7 @@ v0.9.0 起，上游改为 **Native PC 运行时**：
 
 ### 方式 C：手动替换法（不用 Python，但必须在运行 Native Setup 之前做）
 
-如果准备首次运行官方 v0.9.1 Native Setup，也可以先解压官方 `LarpMoreBetter-0.9.1.zip`，在**还没运行 `larp-launcher.exe` 做 Native Setup 之前**手动替换三个文件：
+如果准备首次运行官方 v0.9.1 Native Setup，也可以先解压官方 `LarpMoreBetter-0.9.1.zip`，在**还没运行 `larp-launcher.exe` 做 Native Setup 之前**手动替换三个文件（可取自补丁包的 `zh_payload/`，也可直接下载 Release 里同名的 3 个单独二进制附件）：
 
 - 根目录 `larp-launcher.exe` → 换补丁包内 `zh_payload/larp-launcher.exe`
 - `tools/larp_runtime.dll` → 换补丁包内 `zh_payload/larp_runtime.dll`（x86-64-v3 通用版，放进 `tools/`）

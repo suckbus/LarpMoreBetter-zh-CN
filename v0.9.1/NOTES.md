@@ -23,16 +23,16 @@
 
 | 文件 / 对应包内位置 | 大小 | SHA-256 |
 |---|---|---|
-| `larp-launcher.exe（启动器）` | 11,924,480 B | `5465bc58229d7d447b008ae02a3ac996b7f3adeb41930a2cdbeedb2b390142e1` |
-| `tools/larp_runtime.dll（通用版源文件）` | 36,976,640 B | `b8412edbc19606eaef44044be3756d4fd84d70398d9b15d3a5e0ea56a4e773f7` |
-| `tools/larp_runtime_znver5.dll（Zen 5 源文件）` | 37,357,056 B | `3b2406f30475fa125f520f045c9192be55384489af33274abbcb1597f430d689` |
+| `larp-launcher.exe（独立附件，同名替换）` | 11,924,480 B | `5465bc58229d7d447b008ae02a3ac996b7f3adeb41930a2cdbeedb2b390142e1` |
+| `larp_runtime.dll（独立附件，对应 tools/larp_runtime.dll 通用版）` | 36,976,640 B | `b8412edbc19606eaef44044be3756d4fd84d70398d9b15d3a5e0ea56a4e773f7` |
+| `larp_runtime_znver5.dll（独立附件，对应 tools/larp_runtime_znver5.dll Zen 5 版）` | 37,357,056 B | `3b2406f30475fa125f520f045c9192be55384489af33274abbcb1597f430d689` |
 
 ZIP 附件哈希：
 
 | 附件 | 大小 | SHA-256 |
 |---|---|---|
 | `LarpMoreBetter-0.9.1-zh-full.zip` | 235,184,254 B | `ef0597f93bbcf7dc86e896a36b874bb939d9e2ccf293dc4a4641437fa931a966` |
-| `LarpMoreBetter-0.9.1-zh-patch.zip` | 35,862,371 B | `629eb00159b34f5f886c00043ce197d5ef90d184906d9e73b9dd41cdece219eb` |
+| `LarpMoreBetter-0.9.1-zh-patch.zip` | 35,862,313 B | `231489dba4426561f96ac46436b64c90b836d2dd8cab6fbe2c519b57160fa443` |
 
 > 通用版与 Zen 5 版两个 `larp_runtime*.dll` 放在 `tools/` 下作为 Native Setup 的输入；安装根目录实际加载的 `larp_runtime.dll` 由 Native Setup 按 CPU 选择复制（Zen 5 机器上根目录 `larp_runtime.dll` 的内容即 Zen 5 运行时字节，哈希也按该运行时记录）。补丁包脚本 `apply_zh_patch.py` 按 `moonshot-setup.json` 里记录的 `conversion.runtime_variant` 自动选择对应字节放置到根目录与 `tools/`，因此两种机器上 `check_ready` 的暂存与根目录哈希检查均一致通过。
 
