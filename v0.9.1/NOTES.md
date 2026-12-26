@@ -31,8 +31,9 @@ ZIP 附件哈希：
 
 | 附件 | 大小 | SHA-256 |
 |---|---|---|
-| `LarpMoreBetter-0.9.1-zh-full.zip` | 235,184,254 B | `ef0597f93bbcf7dc86e896a36b874bb939d9e2ccf293dc4a4641437fa931a966` |
-| `LarpMoreBetter-0.9.1-zh-patch.zip` | 35,862,313 B | `231489dba4426561f96ac46436b64c90b836d2dd8cab6fbe2c519b57160fa443` |
+| `LarpMoreBetter-0.9.1-zh-patch.zip` | 35,862,370 B | `31c19f9b3ac199d070e6ec95b8931ee2ea02ca2733c64f55f3b97b9eca99b5be` |
+
+> 分发范围说明：本仓库 Release 仅分发补丁 zip 与上表 3 个自编译二进制文件，**不托管上游官方完整 zip 包**（上游包内包含第三方图形运行库 DLL 与转换工具）。准备全新安装的用户请自行从上游官方渠道获取 v0.9.1 zip，在运行 Native Setup 前预替换上述 3 个同名文件即可（效果相同，哈希由 Native Setup 从汉化 DLL 自动生成）。
 
 > 通用版与 Zen 5 版两个 `larp_runtime*.dll` 放在 `tools/` 下作为 Native Setup 的输入；安装根目录实际加载的 `larp_runtime.dll` 由 Native Setup 按 CPU 选择复制（Zen 5 机器上根目录 `larp_runtime.dll` 的内容即 Zen 5 运行时字节，哈希也按该运行时记录）。补丁包脚本 `apply_zh_patch.py` 按 `moonshot-setup.json` 里记录的 `conversion.runtime_variant` 自动选择对应字节放置到根目录与 `tools/`，因此两种机器上 `check_ready` 的暂存与根目录哈希检查均一致通过。
 
@@ -58,5 +59,5 @@ ZIP 附件哈希：
 - 干净源码验证：在全新 detached worktree（`8e9044a`）上执行 `git apply --check` 与 `git apply` 均退出码 0，应用后的 4 个新增文件与分支内容逐字节一致（换行符规范化后）。
 - Native 运行时 DLL 导出表核对：通用汉化 `larp_runtime.dll` 与官方 `tools/larp_runtime.dll`、Zen 5 汉化 `larp_runtime_znver5.dll` 与官方 `tools/larp_runtime_znver5.dll` 的导出符号集合均完全一致（各 4 个导出函数：`D3D12SDKPath`、`D3D12SDKVersion`、`nvi_register_ped_hook_v1`、`nvi_runtime_init_v1`），兼容官方 `larp_hal.dll` 的加载入口。
 - `apply_zh_patch.py` 验证：用真实打包的 `LarpMoreBetter-0.9.1-zh-patch.zip` 在 4 组仿真安装（通用/Zen 5 变体 × runtime-compiler/local-pack VPC9 着色器包）上实测：① 解压进安装根目录后所有原有文件哈希不变（payload 在 `zh_payload/` 子目录，零覆盖）；② 执行包内 `安装汉化.cmd` 4 组全部退出码 0 并自检通过；③ 用上游真实 Rust 函数 `native_setup::ready::check_ready_with_runtime_variant` 对 4 组打补丁后的目录校验全部通过；④ 执行包内 `还原英文.cmd` 4 组全部恢复原始文件字节并通过上游 `check_ready` 与脚本自检。
-- 完整 zip 替换后的包内文件哈希已与本地汉化产物逐一比对一致。
+- 补丁 zip 内容与哈希已与本地汉化产物逐一比对一致，且包内 `使用说明.txt` 指向安装说明无误。
 - 未做事项：本仓库构建环境没有用户本机游戏源文件，因此**没有在真实游戏目录上跑完整的 Native Setup 转换与进游戏实测**。建议先用非破坏副本验证或在你的安装目录按 README 方式 B 实测通过后再正式推送发布（本仓库维持本地就绪，等待确认）。

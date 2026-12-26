@@ -10,6 +10,8 @@
   - 启动器按上游官方参数编译：`cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`（静态 CRT、`build.rs` 自动查找 SDK `rc.exe` 嵌入图标）。运行时按上游 `CREDITS.md` 参数只编 `--lib`：`dist` profile + `RUSTFLAGS="-C target-cpu=x86-64-v3"`（输出 `larp_runtime.dll`）与 `release-znver5` profile + `RUSTFLAGS="-C target-cpu=znver5"`（输出改名为 `larp_runtime_znver5.dll`）。
 - 新增 `v0.9.1/zh-CN.json` 完整词典副本与 `v0.9.1/NOTES.md`；README 更新为 v0.9.1 说明并清理外部仓库链接；保留全部历史 `v0.8.1` 资料与 Release。
 
+- **分发范围调整（同日补充）**：Release 不再附带托管上游完整原版 zip 的整包附件（上游包内含 NVIDIA/Intel/AMD 第三方图形运行库 DLL 与转换工具），只保留补丁包 `LarpMoreBetter-0.9.1-zh-patch.zip` 与 3 个自编译原名二进制附件。全新安装改为「自行获取上游官方 v0.9.1 zip + 运行 Native Setup 前覆盖这 3 个自编译文件」，效果与预替换整包一致。
+
 ## 0.8.1-zh.2 — 2026-12-25
 
 - **新增游戏内 F10 设置菜单与 F9 性能 HUD 简体中文汉化**（此前官方包 F9/F10 显示英文）：

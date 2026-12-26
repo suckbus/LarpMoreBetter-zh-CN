@@ -27,41 +27,38 @@ v0.9.0 起，上游改为 **Native PC 运行时**：
 - 首次运行启动器进入 **Native Setup（原生模式设置）**，用 `larp-convert.exe` 从你本机合法游戏文件在本地生成安装根目录的 `larp.exe`。
 - 根目录 `larp.exe` 加载 `larp_hal.dll`，再由它加载同目录的 **`larp_runtime.dll`**（在 `tools/` 下的源文件为 `larp_runtime.dll` 与 Zen 5 专用的 `larp_runtime_znver5.dll`）。**F10 与 F9 界面都在这两个运行时 DLL 里**，不再是旧版的 `bin/larp.exe`。
 - Native Setup 会把运行时 DLL 的 SHA-256 写进 `larp-manifest.json`、`moonshot-setup.json` 以及本地着色器包索引键；启动器每次启动和开玩前都会走 `check_ready` 校验这些哈希。
-  - 因此：**已完成 Native Setup 的安装，不能只手动替换 DLL 了事**（会被哈希校验拒绝）；请用下方的完整汉化包重走设置，或用补丁包脚本自动同步哈希。
+  - 因此：**已完成 Native Setup 的安装，不能只手动替换 DLL 了事**（会被哈希校验拒绝）；请在运行 Native Setup 前按下方方式 A 预替换文件重走设置，或用方式 B 补丁包脚本自动同步哈希。
 - v0.8.x → v0.9.x 属于架构升级：首次 Native Setup 需重新生成本地着色器/纹理包，建议预留约 **65 GB** 可用磁盘空间；缓存格式 epoch（`v090-1`）与纹理包按上游规则处理。
 
-## 安装方式（三选一）
+## 安装方式（按是否已跑过 Native Setup 二选一）
 
-### 方式 A：完整汉化包（推荐，准备全新安装或重装 v0.9.1）
+> 本仓库 Release 只分发**补丁包和我们自行编译的 3 个二进制文件**，不镜像、不分发上游官方完整 zip 包（上游整包内带有 NVIDIA / Intel / AMD 的图形运行库 DLL 与转换工具）。全新安装所需的官方包请你自行从上游官方渠道获取。
 
-附件：`LarpMoreBetter-0.9.1-zh-full.zip`
+### 方式 A：尚未运行 Native Setup（全新安装或重装 v0.9.1）
 
-1. 完全退出游戏与旧启动器。
-2. 把 `LarpMoreBetter-0.9.1-zh-full.zip` 解压到一个新目录（这是官方 `LarpMoreBetter-0.9.1.zip` 替换好汉化 `larp-launcher.exe`、`tools/larp_runtime.dll`、`tools/larp_runtime_znver5.dll` 并同步 `release-manifest.json` 文件哈希后的完整包）。
-3. 直接运行目录里的 `larp-launcher.exe`，进入中文 **原生模式设置（Native Setup）**，按界面指引选择源文件夹、安装文件夹，开始转换与纹理/着色器准备。
-4. 转换完成后正常点“开始游戏”。此方式从最开始就用汉化 DLL 生成哈希记录，**无需任何手动哈希处理**。
+附件（从 Release 下载 3 个原名单独文件）：`larp-launcher.exe`、`larp_runtime.dll`、`larp_runtime_znver5.dll`（也可从补丁包的 `zh_payload/` 里取到同样这 3 个文件）。
+
+1. 完全退出游戏与旧启动器，自行从上游官方渠道获取 **`LarpMoreBetter-0.9.1.zip`** 原版包并解压到一个新目录（**先不要运行 `larp-launcher.exe`**）。
+2. 在运行 Native Setup **之前**，把 3 个文件按原名放入对应位置覆盖：
+   - `larp-launcher.exe` → 包根目录的 `larp-launcher.exe`（替换启动器）；
+   - `larp_runtime.dll` → 包内 `tools/larp_runtime.dll`（通用 x86-64-v3 运行时）；
+   - `larp_runtime_znver5.dll` → 包内 `tools/larp_runtime_znver5.dll`（AMD Zen 5 专用运行时）。
+3. 覆盖完成后双击 `larp-launcher.exe`，进入中文 **原生模式设置（Native Setup）**，按界面指引选择源文件夹、安装文件夹并完成转换与纹理/着色器准备。
+4. Native Setup 会直接从这 3 个汉化文件记录运行时哈希并生成本地清单与日志，转换完成后正常点“开始游戏”即可，**无需任何手动改哈希或重新烘焙补丁**。
+
+> 已经完成 Native Setup 的安装目录**不要用纯手动替换**（会被哈希校验拒绝），请用下面的方式 B。
 
 ### 方式 B：已完成 v0.9.1 Native Setup 的安装（补丁包自动处理哈希）
 
-附件：`LarpMoreBetter-0.9.1-zh-patch.zip`
+附件：`LarpMoreBetter-0.9.1-zh-patch.zip`（约 34 MB，只含自编译汉化文件与补丁脚本，不含上游整包或第三方图形 DLL）。
 
 1. 确认你的安装目录已完成 v0.9.1 Native Setup（根目录存在 `larp.exe`、`larp-manifest.json`、`larp-manifest.sha256`）。完全关闭游戏与启动器。
-2. 把补丁 zip 完整解压**直接放进该安装根目录**（解压只会新增脚本和 `zh_payload/` 子目录，不会覆盖任何现有文件）。
+2. 把补丁 zip 完整解压**直接放进该安装根目录**（只新增脚本、`zh_payload/` 子目录与说明，解压时不覆盖任何现有文件）。
 3. 电脑装有 Python 3.10+ 的情况下，双击 **`安装汉化.cmd`** 即可。也可以手动在终端执行：
    `python apply_zh_patch.py --install-dir "你的安装目录"`
-4. 脚本会自动：备份原文件到安装目录下的 `zh_backup/`、替换根目录与 `tools/` 的对应运行时 DLL 和 `larp-launcher.exe`，并同步更新 `larp-manifest.json` / `larp-manifest.sha256` / `moonshot-setup.json` / `release-manifest.json` 中的相关哈希，然后按上游 `check_ready` 等价规则自检。
-5. 自检通过后直接打开 `larp-launcher.exe` 正常游玩。不需要重新烘焙纹理包或着色器。
+4. 脚本会自动：备份原文件到安装目录下的 `zh_backup/`、按当前变体（generic / znver5）替换根目录与 `tools/` 的对应运行时 DLL 和 `larp-launcher.exe`，并同步更新 `larp-manifest.json` / `larp-manifest.sha256` / `moonshot-setup.json` / `release-manifest.json` 中的相关哈希，然后按上游 `check_ready` 等价规则自检。
+5. 自检通过后直接打开 `larp-launcher.exe` 正常游玩，不需要重新烘焙纹理包或着色器。
 6. **还原英文**：双击 **`还原英文.cmd`**，或执行 `python apply_zh_patch.py --install-dir "你的安装目录" --restore`，从 `zh_backup` 恢复全部原文件。
-
-### 方式 C：手动替换法（不用 Python，但必须在运行 Native Setup 之前做）
-
-如果准备首次运行官方 v0.9.1 Native Setup，也可以先解压官方 `LarpMoreBetter-0.9.1.zip`，在**还没运行 `larp-launcher.exe` 做 Native Setup 之前**手动替换三个文件（可取自补丁包的 `zh_payload/`，也可直接下载 Release 里同名的 3 个单独二进制附件）：
-
-- 根目录 `larp-launcher.exe` → 换补丁包内 `zh_payload/larp-launcher.exe`
-- `tools/larp_runtime.dll` → 换补丁包内 `zh_payload/larp_runtime.dll`（x86-64-v3 通用版，放进 `tools/`）
-- `tools/larp_runtime_znver5.dll` → 换补丁包内 `zh_payload/larp_runtime_znver5.dll`（AMD Zen 5 版，放进 `tools/`）
-
-替换完成后再启动 `larp-launcher.exe` 运行 Native Setup 即可（Native Setup 会自动读取并记录这两个汉化 DLL 的哈希）。**已经完成 Native Setup 的目录请不要用方式 C，改用方式 B 或方式 A。**
 
 ## 语言切换与界面回退
 
@@ -149,4 +146,4 @@ LarpMoreBetter-zh-CN/
 
 ### English summary
 
-Unofficial Simplified Chinese localization for **LarpMoreBetter v0.9.1**, covering the desktop launcher (`larp-launcher.exe`) and the in-game F10 settings menu / F9 performance HUD inside the Native runtime DLLs (`larp_runtime.dll` and `larp_runtime_znver5.dll`). Because v0.9.x uses Native Setup and binds runtime DLL hashes in `larp-manifest.json` and `moonshot-setup.json`, use the prebuilt full package (before Native Setup) or the patch package's `apply_zh_patch.py` helper (for installs that already completed Native Setup). Language follows the OS display language by default and can be overridden with `--lang`, `LARP_LANGUAGE`, or the F10 `Language` option. GPL-3.0, same as upstream. Unofficial and unaffiliated with LarpMoreBetter.
+Unofficial Simplified Chinese localization for **LarpMoreBetter v0.9.1**, covering the desktop launcher (`larp-launcher.exe`) and the in-game F10 settings menu / F9 performance HUD inside the Native runtime DLLs (`larp_runtime.dll` and `larp_runtime_znver5.dll`). Because v0.9.x uses Native Setup and binds runtime DLL hashes in `larp-manifest.json` and `moonshot-setup.json`, this repo only distributes the patch package and three self-built standalone binaries (not a mirror of upstream's full archive). Before running Native Setup, drop those three prebuilt files (`larp-launcher.exe`, `larp_runtime.dll`, `larp_runtime_znver5.dll`) into your own official `LarpMoreBetter-0.9.1.zip` extraction; for installs that already completed Native Setup, use the patch package's `apply_zh_patch.py` helper. Language follows the OS display language by default and can be overridden with `--lang`, `LARP_LANGUAGE`, or the F10 `Language` option. GPL-3.0, same as upstream. Unofficial and unaffiliated with LarpMoreBetter.
