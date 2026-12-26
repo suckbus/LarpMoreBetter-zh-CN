@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.1-zh.2 — 2026-12-27
+
+- **启动器词典 1,881 → 2,137 条**（新增 256 条、补充 4 条一致项）：补齐此前中英混杂的界面文字——显示页帧率上限“自动 / 无限制”、叠加层“迷你”、启动页“智能（推荐）/ 尚未检查 / 已是最新 / 有可用更新”、模组页说明与空状态、成就页条目与状态、设置选项标签（左上/左下、降 1 级/降 2 级、编译线程、键鼠、Square / X + 十字键下等）、Native Setup 各步骤与错误提示（含“设置完成后 {name} 已被更改”），以及保存/导入/更新等 toast 文案。
+- **Release 附件改为两个 zip**：新增手动覆盖包 `LarpMoreBetter-0.9.1-zh-manual.zip`（包内路径已按官方安装目录预设：根目录 `larp-launcher.exe` + `tools/larp_runtime.dll`、`tools/larp_runtime_znver5.dll`，解压到官方原版包根目录覆盖即可，用于尚未运行 Native Setup 的首次安装）；自动包 `LarpMoreBetter-0.9.1-zh-patch.zip` 更新启动器、脚本与说明（用于已完成 Native Setup 的安装）。撤下此前拆散的 3 个单独二进制附件。
+- **自动包改用 Windows 自带 PowerShell（保留 Python 版备用）**：新增 `apply_zh_patch.ps1`（Windows PowerShell 5.1+，UTF-8 BOM），`安装汉化.cmd` / `还原英文.cmd` 优先调用它，找不到 PowerShell 时回退 `apply_zh_patch.py`。支持自动识别安装目录（脚本所在目录 → 上一级目录 → 当前目录）；识别不到时给出中文说明，可拖入目录或按回车打开图形文件夹选择窗口，输入 Q 退出，未选择前不改动任何文件；未完成 Native Setup 或路径不存在等错误均为中文提示。备份格式与 Python 版兼容（`zh_backup/backup-index.json`）。
+- **安装说明重排优先级**：README、Release 正文与补丁包内 `使用说明.txt` 统一为「尚未运行 Native Setup → 优先用手动覆盖包」；补充已跑过 Native Setup 直接覆盖手动包后的表现（横幅「原生模式设置需要处理 · larp_runtime.dll was changed after setup」并禁用“开始游戏”）与重跑 Native Setup 的修复步骤；补充无 PowerShell / 无 Python 时的替代路径。
+- README 首页简介重写：开头直接给出覆盖范围、词典数量、两个下载包的一句话安装指引；版本对照更新为 `v0.9.1-zh.2`（`v0.9.1-zh.1` Release 保留不删）。
+- 同步更新 `v0.9.1/larp-more-better-zh-0.9.1.patch`、`v0.9.1/zh-CN.json`、`tools/apply_zh_patch.ps1` 与 `v0.9.1/NOTES.md`（词典与两个 zip 的 SHA-256、体积、PowerShell 验证记录）。
+
 ## 文档与署名调整（2026-12-27）
 
 - README 作者 B 站行统一为 Markdown 链接写法：`> 作者 B 站：[DDBirds](https://space.bilibili.com/192426856)`。
