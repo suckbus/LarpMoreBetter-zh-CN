@@ -19,3 +19,7 @@ This project is a community Simplified Chinese localization (derivative work) of
 ## Build tools
 
 Building from source (following upstream's Cargo build instructions in `CREDITS.md` and `launcher/README.md`) uses Git, Rust / Cargo, MSVC Build Tools and the Windows SDK (`rc.exe`, `dxc.exe`); none of them are distributed with this repository.
+
+## 致谢 / Acknowledgements
+
+感谢 LarpMoreBetter 项目及其贡献者，以及上游致谢（`CREDITS.md`）列出的基础项目与贡献者（larp-frontier by CuddlyBlanket、skodar、Beer、Vodka、RenoDX / clshortfuse、SAxense 等）、社区汉化 PR #165 作者 MCTimeRL。Thanks to the LarpMoreBetter project and its contributors, and to the community contributors.

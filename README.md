@@ -9,7 +9,7 @@
 
 > **非官方汉化。** 与 LarpMoreBetter 作者及上游项目无关，不是官方发行版，也不包含任何游戏文件。问题请提到本仓库的 Issues，不要去上游反馈。
 
-> 作者 B 站：[DDBirds](https://space.bilibili.com/192426856)
+> 作者 B 站： https://space.bilibili.com/192426856
 
 ## 版本对照
 
@@ -138,6 +138,7 @@ LarpMoreBetter-zh-CN/
 └─ LICENSE                             GPL-3.0
 ```
 
+- **致谢**：感谢 LarpMoreBetter 项目及其贡献者，以及上游 CREDITS 列出的基础项目与贡献者（larp-frontier by CuddlyBlanket、skodar、Beer、Vodka、RenoDX / clshortfuse、SAxense 等）、社区汉化 PR #165 作者 MCTimeRL。
 - 本汉化补丁为 LarpMoreBetter 的衍生作品，随上游采用 **GPL-3.0**，见 [LICENSE](LICENSE)。上游版权归 LarpMoreBetter 项目及其贡献者、以及上游致谢列出的基础项目与贡献者（larp-frontier by CuddlyBlanket、skodar、Beer、Vodka、RenoDX / clshortfuse、SAxense 等）所有。
 - 启动器 i18n 框架与首批 591 条词条源自社区 PR #165（作者 MCTimeRL），经本仓库移植到 v0.8.1 / v0.9.1 并扩充；内置菜单汉化复用了部分上游官方 `zh-CN.json` 文本。
 - 中文字体在运行时加载系统自带微软雅黑（`msyh.ttc` 等），**不分发任何字体文件**；可用 `LARP_UI_FONT_REGULAR` / `LARP_UI_FONT_SEMIBOLD` 指定其他中文字体。

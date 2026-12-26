@@ -31,7 +31,7 @@ ZIP 附件哈希：
 
 | 附件 | 大小 | SHA-256 |
 |---|---|---|
-| `LarpMoreBetter-0.9.1-zh-patch.zip` | 35,862,370 B | `31c19f9b3ac199d070e6ec95b8931ee2ea02ca2733c64f55f3b97b9eca99b5be` |
+| `LarpMoreBetter-0.9.1-zh-patch.zip` | 35,862,453 B | `ea346a19be015aa751caca05c7abb2a10ba7b576b135a9def3462646994ee3a5` |
 
 > 分发范围说明：本仓库 Release 仅分发补丁 zip 与上表 3 个自编译二进制文件，**不托管上游官方完整 zip 包**（上游包内包含第三方图形运行库 DLL 与转换工具）。准备全新安装的用户请自行从上游官方渠道获取 v0.9.1 zip，在运行 Native Setup 前预替换上述 3 个同名文件即可（效果相同，哈希由 Native Setup 从汉化 DLL 自动生成）。
 
