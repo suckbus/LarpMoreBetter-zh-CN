@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1-zh.1 — 2026-12-27
+
+- **适配上游 `v0.9.1`（含 `v0.9.0` Moonshot Native 大版本与 `v0.9.1` Hotfix，基准 commit `8e9044a0`）**：
+  - 架构适配：F10 设置菜单与 F9 性能 HUD 汉化移植到 Native 运行时动态库 `larp_runtime.dll` 与 `larp_runtime_znver5.dll`（不再修改托管版 `bin/larp.exe`；根目录 `larp.exe` 由上游 `larp-convert.exe` 在 Native Setup 时本地生成）。启动器 `larp-launcher.exe` 按 v0.9.1 新界面（9 标签页、Native Setup 流程、新的 `TypeToken` 排版与二元搜索截断）重新合并。
+  - 词典补全：启动器词典扩充到 **1,881 条**（补齐 9 标签页名称、主页卡片、工具页卡片、Show/Hide Advanced、Native Setup 向导全流程按钮与状态、硬件/驱动/文件系统/Resizable BAR 预检说明、SM86 帧生成与新增设置标签及详细说明、护栏警告与错误模板）。内置菜单词典扩充到 **645 条**（补齐路径追踪、独立 RTAO、全采样率远距离光追阴影、光追 BVH 质量、F10 菜单样式 Modern/Classic、帧生成相机模式及投影警告、太阳阴影锐度、传统音频缓冲限制等 v0.9.x 新词条）。
+  - Native Setup 哈希链兼容：针对已完成 Native Setup 的安装提供纯 Python 标准库工具 `tools/apply_zh_patch.py`（同时放入补丁 zip），自动备份并同步 `larp-manifest.json`（及旁路 `larp-manifest.sha256`）、`moonshot-setup.json`（`conversion.runtime_sha256` 与 local-pack `shaders.key.runtime_sha256`）和 `release-manifest.json` 文件表哈希；已用上游 `check_ready_with_runtime_variant` 在通用/Zen 5 两种变体 × runtime-compiler/local-pack 两种着色器模式、重复执行与还原场景下验证通过。
+  - 修复 Windows 源码构建陷阱：`.gitattributes` 新增 `launcher/compat/** text eol=lf`，防止 `core.autocrlf=true` 把内嵌夹具 `index.sha256` 与 JSON 转成 CRLF 导致启动器内嵌清单 Ed25519 验签或文件哈希失败。
+  - 启动器按上游官方参数编译：`cargo build --locked --release --target x86_64-pc-windows-msvc -p larp-launcher`（静态 CRT、`build.rs` 自动查找 SDK `rc.exe` 嵌入图标）。运行时按上游 `CREDITS.md` 参数只编 `--lib`：`dist` profile + `RUSTFLAGS="-C target-cpu=x86-64-v3"`（输出 `larp_runtime.dll`）与 `release-znver5` profile + `RUSTFLAGS="-C target-cpu=znver5"`（输出改名为 `larp_runtime_znver5.dll`）。
+- 新增 `v0.9.1/zh-CN.json` 完整词典副本与 `v0.9.1/NOTES.md`；README 更新为 v0.9.1 说明并清理外部仓库链接；保留全部历史 `v0.8.1` 资料与 Release。
+
 ## 0.8.1-zh.2 — 2026-12-25
 
 - **新增游戏内 F10 设置菜单与 F9 性能 HUD 简体中文汉化**（此前官方包 F9/F10 显示英文）：
