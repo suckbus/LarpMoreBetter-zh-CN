@@ -9,7 +9,7 @@
 
 > **非官方汉化。** 与 LarpMoreBetter 作者及上游项目无关，不是官方发行版，也不包含任何游戏文件。问题请提到本仓库的 Issues，不要去上游反馈。
 
-> 作者 B 站： https://space.bilibili.com/192426856
+> 作者 B 站：[DDBirds](https://space.bilibili.com/192426856)
 
 ## 版本对照
 

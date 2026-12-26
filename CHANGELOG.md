@@ -2,7 +2,7 @@
 
 ## 文档与署名调整（2026-12-27）
 
-- README 作者 B 站行统一为纯链接写法：`> 作者 B 站： https://space.bilibili.com/192426856`。
+- README 作者 B 站行统一为 Markdown 链接写法：`> 作者 B 站：[DDBirds](https://space.bilibili.com/192426856)`。
 - README「仓库结构与许可」与 `THIRD_PARTY_NOTICES.md` 增加对 LarpMoreBetter 项目及贡献者的致谢。
 - 补丁包 `LarpMoreBetter-0.9.1-zh-patch.zip` 内 `使用说明.txt` 补上作者 B 站链接与上游致谢，重新打包并更新 `v0.9.1/NOTES.md` 中的体积与 SHA-256。
 
